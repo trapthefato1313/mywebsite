@@ -122,6 +122,63 @@ valores:
 | Run Command | `npm start` (automático) |
 | Geolocation | global |
 
+### Variáveis de ambiente (obrigatórias)
+
+Sem estas, o deploy falha. Vê-las no separador de env vars da app:
+
+| Variável | Valor | Porque |
+| --- | --- | --- |
+| `GIT_REPO_URL` | `https://github.com/trapthefato1313/mywebsite` | o repo de onde o Orbit clona |
+| `APP_PORT` | `8080` | tem de bater certo com a Port acima |
+| `GIT_TOKEN` | `ghp_…` | **só se o repo for privado** — sem isto o clone falha |
+| `POLLING_INTERVAL` | `300` | faz o Orbit re-clonar de 5 em 5 minutos |
+
+O `GIT_TOKEN` é um Personal Access Token do GitHub com scope `repo`
+(*Settings → Developer settings → Personal access tokens*). Se o repo for
+público, não é preciso.
+
+Nota sobre repo privado: no Orbit alojado, repos privados contam como
+*Enterprise* e correm apenas em nós ArcaneOS, com mais uma taxa mensal. Se
+preferires evitar a taxa, tornar o repo público resolve o `GIT_TOKEN` — mas
+isso expõe também `server.js`, o `Dockerfile` e a estrutura do servidor.
+
+## Como actualizar depois de registado
+
+**É só `git push`.** O Orbit subscreve o branch escolhido e cada push
+dispara um build e um redesploy. Não há comando manual.
+
+Se preferires não depender do webhook, o `POLLING_INTERVAL` já faz o mesmo
+por polling. Para deploy instantâneo com webhook, é preciso expor a porta
+`9001` e apontar um webhook do GitHub para
+`https://<app>-9001.app.runonflux.io/webhook` com o mesmo `WEBHOOK_SECRET`.
+
+Para ver o que se passa (se tiveres SSH ao nó):
+
+```bash
+docker logs gabriel-oliveira          # log do build/deploy
+docker exec gabriel-oliveira tail -f /app/logs/update.log
+docker restart gabriel-oliveira       # reinicia o contentor
+```
+
+### Se o URL devolver 503
+
+Um 503 do `FDM` (a página `Error 503 FDM-…`) **não** é o teu código a
+errar: o domínio está registado e a resolver, mas o FDM não encontra
+nenhuma app saudável por trás. Ou seja, a app não está a correr. Causas
+comuns, por ordem:
+
+1. O `GIT_TOKEN` falta e o repo é privado — o clone falhou no arranque.
+2. A app não chegou a ser registada, ou foi removida da rede.
+3. O health check a `http://localhost:8080/` falhou, e o Orbit reverteu o
+   deploy automaticamente.
+
+Confirma sempre por dentro da rede, porque o 503 vem do FDM e não do
+`server.js`:
+
+```bash
+curl -I http://localhost:8080/          # tem de dar 2xx dentro do contentor
+```
+
 Depois de lançar, a app fica disponível em:
 
 ```
