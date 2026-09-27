@@ -505,6 +505,17 @@ code, kbd, samp { font-family: var(--font-tech); }
 .principles em { display: block; margin-top: 0.6rem; color: var(--amber); font-size: 0.85rem; font-style: normal; }
 .principles em::before { content: "// "; color: var(--green-dim); }
 /* o esgoto e a rua de terra: a unica defesa em verde, porque e a tua posicao */
+.principles--marginalizacao { margin-top: 1.6rem; }
+.principles--marginalizacao li {
+  border-color: rgba(255,77,109,0.28);
+  background: linear-gradient(180deg, rgba(255,77,109,0.06), var(--ink));
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.principles--marginalizacao li:first-child::before,
+.principles--marginalizacao li:nth-child(2)::before,
+.principles--marginalizacao li:nth-child(3)::before { content: "> "; color: var(--red); }
 .principle--fonte { border-color: var(--green-dim); box-shadow: inset 0 0 30px rgba(0,255,156,0.05); }
 .principle--fonte strong { color: var(--green); }
 .principle--fonte span { color: var(--text); opacity: 0.92; }
