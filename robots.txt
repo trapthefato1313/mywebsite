@@ -1,0 +1,5 @@
+# Todos os ficheiros deste site sao publicos.
+User-agent: *
+Allow: /
+
+# Nao ha analytics, cookies nem conteudo de terceiros para esconder.

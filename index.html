@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Ukjent Oliveira Santos — a minha história</title>
+<meta name="description" content="A história de Gabriel Ukjent Oliveira Santos: de 40 mil seguidores aos 13 anos a diretor da Binary XZ, em Dublin.">
+<meta name="author" content="Gabriel Ukjent Oliveira Santos">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070c">
+
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Gabriel Ukjent Oliveira Santos">
+<meta property="og:description" content="Comecei aos 13 anos. Hoje construo tecnologia em Dublin. Esta é a história, por ordem.">
+<meta property="og:url" content="https://gabriel-oliveira.app.runonflux.io/">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://gabriel-oliveira.app.runonflux.io/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#historia" data-en="Skip to the story">Saltar para a história</a>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<!-- a chuva de binarios e puramente decorativa: o JS cria as colunas, e
+     desliga tudo se o sistema pedir movimento reduzido -->
+<div class="binfield" id="binfield" aria-hidden="true"></div>
+
+<header class="masthead">
+  <p class="masthead__tag">A MINHA HISTÓRIA</p>
+  <p class="masthead__status"><span class="dot" aria-hidden="true"></span> sem publicidade, sem cookies</p>
+  <div class="masthead__tools">
+    <!-- Sem JS este botao fica hidden: o site aparece em portugues, que e a
+         lingua original. O JS mostra-o e passa a trocar data-en. -->
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden
+            aria-label="Switch to English" title="Switch to English">EN</button>
+    <button class="present-toggle" type="button" data-present="enter" data-en="Present">Apresentar</button>
+  </div>
+</header>
+
+<!-- fita de binarios: puro deco, o JS escreve a dentro; sem JS fica vazia
+     e o espaco some porque nao tem altura propria -->
+<div class="bitband" id="bitband" aria-hidden="true"><div class="bitband__run"></div></div>
+
+<div class="present-bar" id="present-bar" hidden>
+  <span class="present-bar__count"><b id="present-at">1</b> / <span id="present-total">–</span></span>
+  <span class="present-bar__spacer"></span>
+  <button class="present-bar__btn" type="button" data-present="prev" aria-label="Slide anterior" data-en-aria="Previous slide">&larr;</button>
+  <button class="present-bar__btn" type="button" data-present="next" aria-label="Slide seguinte" data-en-aria="Next slide">&rarr;</button>
+  <button class="present-bar__btn present-bar__btn--exit" type="button" data-present="exit" data-en="Exit">Sair</button>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="hero__grid">
+      <figure class="hero__photo">
+        <!--
+          ==== RETRATO ====
+          A foto vai aqui. Coloca-a em assets/img/retrato.jpg e escolhe
+          uma que queiras que fique online para sempre: no IPFS e na Flux
+          o conteudo publicado nao se apaga.
+          O alt descreve a imagem, nao a pessoa. "Retrato de Gabriel".
+        -->
+        <img src="assets/img/retrato.jpg" width="720" height="900"
+             alt="Retrato de Gabriel Ukjent Oliveira Santos" decoding="async">
+      </figure>
+
+      <div class="hero__text">
+        <p class="hero__kicker" data-en="From the outskirts of São Paulo to Dublin">Da periferia de São Paulo para Dublin</p>
+        <h1 class="hero__name">Gabriel Ukjent<br>Oliveira Santos</h1>
+        <p class="hero__lead" data-en="I came from a community. I lived behind the sewage. The system never looked at me — and that is exactly why I never needed it.<span class=&quot;caret&quot; aria-hidden=&quot;true&quot;></span>">Vim de uma comunidade. Morava atrás do esgoto. O sistema nunca olhou para mim — e é por isso que nunca precisei dele<span class="caret" aria-hidden="true"></span></p>
+        <p class="hero__sub" data-en="I built what was missing. For myself, and for the ones who stayed behind. This is not a CV: it is the story of a kid who lived behind the sewage and ended up talking about rights, sanitation and who gets to decide — without asking anyone&#x27;s permission.">Construí o que faltava. Por mim, e pelos que ficaram lá. Isto não é um currículo: é a história de um miúdo que morava atrás do esgoto e passou a falar de Terry, de Saneamento e de quem decide — sem pedir licença a ninguém.</p>
+        <ul class="identity">
+          <li class="identity__item" data-en="Director at Binary XZ">Diretor da Binary XZ</li>
+          <li class="identity__item" data-en="Independent">Independente</li>
+          <li class="identity__item" data-en="Commercial Director, European Union">Direcção Comercial, União Europeia</li>
+          <li class="identity__item" data-en="Dublin, Ireland">Dublin, Irlanda</li>
+        </ul>
+        <p class="hero__cta">
+          <a class="btn" href="#origem" data-en="Where I am from">De onde vim</a>
+          <a class="btn btn--ghost" href="#historia" data-en="The story">A história</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="origem" aria-labelledby="ttl-origem">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-origem" data-en="Where I am from">De onde vim</h2>
+      <p class="section__note" data-en="Everything that follows is a consequence of this.">Tudo o que vem a seguir é consequência disto.</p>
+    </header>
+
+    <div class="prose">
+      <!--
+        ==== ESCREVER AQUI, NAS TUAS PALAVRAS ====
+        1. Onde nasceste exactamente (bairro, cidade, estado).
+        2. Como era a vida la -- casa, rua, escola, o que tinha e o que nao tinha.
+           A rua de terra e o esgoto que nao chegavam: escreve isso aqui, em
+           detalhe. E o sitio de onde veio a tua ideia de fight.
+        3. Quem te marcou: mae, pai, tia, avo, professor, vizinho, alguem que
+           te mostrou o que era possivel.
+        4. O momento em que ficaste a saber que ias fazer mais do que sobreviver.
+        Escreve como falas. Frases curtas. O que se le e fica e a verdade.
+        ===================================================================
+      -->
+      <p data-en="I was born in a community on the outskirts of São Paulo. I lived behind the sewage — and that is not a metaphor: it was the location, the smell, everything around you. That is where I come from, and it is why I now talk about sanitation and about who gets to decide as naturally as I talk about technology. I grew up watching what the state never did, and that is where I learned to do it myself, instead of waiting for someone else to do it for me.">Nasci numa comunidade da periferia de São Paulo. Morava atrás do esgoto — não era metáfora: era a posição, o cheiro, o que se tinha a volta. É de lá que venho, e é por isso que hoje falo de esgoto e de quem decide com a mesma naturalidade com que falo de tecnologia. Cresci a ver o que o Estado não fez, e foi aí que aprendi a fazer por mim, sem esperar que alguém fizesse por mim.</p>
+      <p data-en="&lt;em&gt;[Your story here: the community, the house, the street, who showed you the way.]&lt;/em&gt;"><em>[A tua história: a comunidade, a casa, a rua, quem te mostrou o caminho. Escreve aqui.]</em></p>
+    </div>
+
+    <div class="fig">
+      <!--
+        Estas duas fotos sao de 2018 e 2019, de antes de tudo. Escolhi-as a
+        mao por serem as tecnicamente mais solidas daquela altura, mas eu
+        nao as consigo ver. Confirma se prestam, e se nao prestam diz-me
+        quais trocar.
+      -->
+      <figure>
+        <img src="assets/img/periferia-2018.jpg" width="1200" height="750"
+             alt="Fotografia de 2018, do periodo em que vivia na periferia de São Paulo"
+             loading="lazy" decoding="async">
+        <figcaption data-en="2018 — before any company">2018 — antes de qualquer empresa</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/periferia-2019.jpg" width="794" height="1017"
+             alt="Fotografia de 2019, do periodo em que vivia na periferia de São Paulo"
+             loading="lazy" decoding="async">
+        <figcaption data-en="2019 — the street that shaped me">2019 — a rua que me formou</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="escola" aria-labelledby="ttl-escola">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-escola" data-en="School and education">Escola e formação</h2>
+      <p class="section__note" data-en="Before Dublin, before Binary XZ: a Japanese school, and a Production Engineering degree I took at night while working. The numbers are not an opinion — they are in the transcript.">Antes de Dublin, antes da Binary XZ: uma escola de japoneses, e um curso de Engenharia de Produção que fiz à noite enquanto trabalhava. Os números não são opinião — estão no boletim.</p>
+    </header>
+
+    <div class="prose">
+      <!--
+        ==== ESCOLHA O QUE DIZER ====
+        O boletim da ESEG diz o seguinte, e isso é o que está escrito abaixo:
+          9 disciplinas, todas marcadas "Aprovado" no documento
+          media dos resultados finais: 6,48 de 10
+          presenca media: 96,9%   (4 disciplinas a 100%)
+          melhor nota: Calculo 4, 8,5
+        O PDF tem um "Comparativo Aluno x Turma" em grafico de barras, que
+        mostra se foste acima ou abaixo da media da TURMA. Esse grafico nao
+        da para ler por texto, so abrindo o PDF. Se foste acima da turma,
+        essa e a alegacao mais forte que tens — e e verdadeira.
+      -->
+      <p data-en="I studied at a Japanese school, where I was an above-average student and graduated with distinction. Then I entered ESEG, Production Engineering, and the full transcript is here.">Estudei numa escola de japoneses, onde fui aluno acima da média e saí destaque. Depois entrei na ESEG, Engenharia de Produção, e o boletim está aqui inteiro.</p>
+      <p data-en="&lt;em&gt;[The Japanese school: which one, which years, and what &quot;distinction&quot; actually meant — an award, a top result, something that stayed on your CV?]&lt;/em&gt;"><em>[A escola de japoneses: qual era, em que anos, e o que significa "destaque" — prémio, BEST, coisa que ficou no currículo?]</em></p>
+    </div>
+
+    <div class="grade">
+      <p class="grade__head" data-en="ESEG — Production Engineering, evening programme, term 20201">ESEG — Engenharia de Produção, turno noturno, período letivo 20201</p>
+      <table class="grade__table">
+        <caption data-en="Academic performance transcript. Every subject marked as passed in the original document.">Boletim de desempenho académico. Todas as disciplinas marcadas como aprovadas no documento original.</caption>
+        <thead>
+          <tr><th scope="col" data-en="Subject">Disciplina</th><th scope="col" data-en="Grade">Nota</th><th scope="col" data-en="Attendance">Frequência</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-en="Calculus 4">Cálculo 4</td><td>8,5</td><td>95%</td></tr>
+          <tr><td data-en="Scientific Methodology">Metodologia Científica</td><td>7,4</td><td>95%</td></tr>
+          <tr><td>Global Strategy</td><td>7,3</td><td>92%</td></tr>
+          <tr><td data-en="Quality Management">Gestão da Qualidade</td><td>7,0</td><td>95%</td></tr>
+          <tr><td data-en="Physics 2">Física 2</td><td>6,8</td><td>100%</td></tr>
+          <tr><td data-en="Computer-Aided Design and Drafting">Desenho e Projeto Assistido por Computador</td><td>6,8</td><td>100%</td></tr>
+          <tr><td data-en="Interdisciplinary Project">Trabalho Interdisciplinar</td><td>6,2</td><td>95%</td></tr>
+          <tr><td data-en="Computer Science and Programming">Informática e Programação</td><td>4,4</td><td>100%</td></tr>
+          <tr><td data-en="Applied Statistics Lab">Laboratório de Estatística Aplicada</td><td>3,9</td><td>100%</td></tr>
+        </tbody>
+      </table>
+      <ul class="grade__stats">
+        <li data-en="&lt;b&gt;6.48&lt;/b&gt; final average"><b>6,48</b> média final</li>
+        <li data-en="&lt;b&gt;96.9%&lt;/b&gt; average attendance"><b>96,9%</b> presença média</li>
+        <li data-en="&lt;b&gt;4&lt;/b&gt; subjects at 100%"><b>4</b> disciplinas a 100%</li>
+        <li data-en="&lt;b&gt;9&lt;/b&gt; of 9 passed"><b>9</b> de 9 aprovadas</li>
+      </ul>
+    </div>
+
+    <p class="panel__figure" data-en="Document issued by ESEG on 21/09/2026, student 30935">Documento emitido pela ESEG em 21/09/2026, aluno 30935</p>
+  </section>
+
+  <section class="section" id="cultura" aria-labelledby="ttl-cultura">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-cultura" data-en="Black culture, always">Cultura negra, sempre</h2>
+      <p class="section__note" data-en="What was never negotiable.">O que nunca foi negociável.</p>
+    </header>
+
+    <div class="prose">
+      <!--
+        ==== ESCREVER AQUI, NAS TUAS PALAVRAS ====
+        1. O que a cultura negra significa para ti — na prática, não em abstrato.
+        2. Onde é que defendeste isso: na escola, na rua, no trabalho, numa cena,
+           dentro da empresa, online.
+        3. O que te custou: houve altura em que te calaste? O que é que não
+           fizeste e devias ter feito?
+        4. O que é que rejeitas: qual é o "preto" que o mercado tenta
+           vender e que tu recusas?
+        5. E o que queres deixar — porque isto é a parte que fica.
+        ===================================================================
+      -->
+      <p data-en="I have defended Black culture and the anti-racist movement my whole life. It is not a position you talk about — it is how you work and who you sit with.">Defendi a cultura negra e o movimento antirracista a vida inteira. Não é uma posição de que se fala — é como se trabalha e com quem se senta.</p>
+      <p data-en="&lt;em&gt;[Your story here: what you fought for, where, and what you refused.]&lt;/em&gt;"><em>[A tua história: o que lutaste, onde, e o que recusaste. Escreve aqui.]</em></p>
+    </div>
+
+    <ul class="principles">
+      <li data-en="Where there is evidence, there is an answer — silence is a position too">Onde há prova, há resposta — o silêncio também é posição</li>
+      <li data-en="Merit does not replace what was denied to you from the start">Merecimento não substitui o que te foi negado à partida</li>
+      <li data-en="Representation counts, and it is not just showing up">Representar conta, e não é só aparecer</li>
+      <li data-en="Black culture is not a company theme">A cultura negra não é um tema de uma empresa</li>
+    </ul>
+  </section>
+
+
+  <section class="section" id="sistema" aria-labelledby="ttl-sistema">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-sistema" data-en="The System">O Sistema</h2>
+      <p class="section__note" data-en="I built while the system treated me as if I did not exist. This is what it gave me back — and it is why I speak about Terry, about sanitation and about who gets to decide.">Construí enquanto o sistema me tratava como se não existisse. Isto é o que me devolveu — e é por isso que falo de Terry, de esgoto e de quem decide.</p>
+    </header>
+
+    <div class="prose">
+      <!--
+        ==== ENQUADRAMENTO IMPORTANTE ====
+        Escrevo na primeira pessoa, sobre o que vivi, sem nomes de pessoas.
+        Nao e por ser mais discreto: e porque um sitio permanente nao deve
+        fazer accusacoes verificaveis a terceiros. "Vivi isto" e teu e
+        fica. "Aquela pessoa fez aquilo" e uma acusacao que fica para
+        sempre e nao se pode provar.
+        Se quiseres apontar para um caso concreto, escreve-o tu e
+        decide-se caso a caso.
+      -->
+      <p data-en="I built good things and I worked while the system treated me as if I did not exist. It is not dramatic: it is the bill I settled many times over.">Construí coisas boas e trabanjei enquanto o sistema me tratou como se não existisse. Não é dramática: é a conta que fechei muitas vezes.</p>
+      <p data-en="&lt;em&gt;[Your story, in the first person. What you lived through, what was said to you, what you did in response.]&lt;/em&gt;"><em>[A tua história, na primeira pessoa. O que viveste, o que te disseram, o que foste fazer.]</em></p>
+    </div>
+
+    <ul class="principles">
+      <li>
+        <strong>Racismo estrutural.</strong>
+        <span>Não é um programa — é como o sistema decide, antes de te conhecer. O mesmo currículo, a mesma ideia, e um “vai mas é…” no fim.</span>
+        <em>[Escreve aqui o que viveste, em concreto. Um episódio vale mais que uma teoria.]</em>
+      </li>
+      <li>
+        <strong>Contas fechadas sem motivo.</strong>
+        <span>Plataforma, banco, rede social: a conta desaparece, o e-mail não diz porquê, e não há a quem perguntar. Perdes o histórico, o contacto, o trabalho.</span>
+        <em>[Qual conta, em que sistema, quanto tempo perdeste?]</em>
+      </li>
+      <li>
+        <strong>Duvidar da minha lucidez.</strong>
+        <span>Quando alguém discorda de ti, a resposta mais fácil é dizer que o problema és tu. Aconteceu-me. A forma mais eficaz de calar uma voz não é argumentar — é patologizá-la.</span>
+        <em>[Como é que te disseram isso, e quem? Ou fica só o facto, sem nomes.]</em>
+      </li>
+      <li class="principle--fonte">
+        <strong>Esgoto aberto e rua de terra.</strong>
+        <span>Não é má sorte: é onde o Estado não chegou. Enquanto se debate meritocracia, há bairros onde a rede de esgoto não existe e a rua é terra. Sobre isso é que não fico calado — e faço-o <b>como independente</b>: sem partido, sem sponsor, sem rede de contactos a chamar. Ninguém me mandou, ninguém me paga por isso. É a única forma de a palavra não virar peça de campanha.</span>
+        <em>[Onde, quando, e o que fizeste concretamente. Foi protesto? Denúncia? Organizaste vizinhos?]</em>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="deus" aria-labelledby="ttl-deus">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-deus" data-en="God">Deus</h2>
+      <p class="section__note" data-en="The part that is not a career, and yet runs through everything else.">A parte que não é carreira, e que mesmo assim atravessa tudo o resto.</p>
+    </header>
+
+    <div class="prose">
+      <!--
+        ==== SOBRE DEUS ====
+        Nao escrevo aqui nada. Nao sei a tua fe: se és cristão, de que
+        igreja, se és de outra tradicao, ou se "Deus" e uma palavra tua.
+        Inventar um depoimento de fe seria exactamente o erro que nao
+        devia haver num sitio que se chama legado.
+        ===================================================================
+      -->
+      <p data-en="&lt;em&gt;[Talk about God. In your own words. No caption, no police.]&lt;/em&gt;"><em>[Fala de Deus. Como é teu. Sem legenda e sem polícia.]</em></p>
+    </div>
+  </section>
+
+  <section class="section" id="historia" aria-labelledby="ttl-historia">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-historia" data-en="The story, part I">A história, parte I</h2>
+      <p class="section__note" data-en="2013 to 2018 — from a school channel to AkzoNobel.">2013 a 2018 — de um canal na escola à AkzoNobel.</p>
+    </header>
+
+    <!--
+      =====================================================================
+      EDITAR A HISTÓRIA
+      Duplica um <li class="tl__item"> inteiro e muda o ano, o título e o
+      texto. Não há ficheiros de dados nem build: o que vês aqui é o site.
+      =====================================================================
+    -->
+    <ol class="tl">
+      <li class="tl__item">
+        <span class="tl__year">2013</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="At 13, a channel with 40,000 followers">Aos 13 anos, um canal com 40 mil seguidores</h3>
+          <p class="tl__text" data-en="I published about clothing, events and streetwear for young people in São Paulo and reached more than 40,000 followers. I was one of the most-read digital voices in the city. I learned early the difference between having an audience and having a business.">Publiquei sobre roupa, eventos e streetwear para jovens de São Paulo e cheguei a mais de 40 mil seguidores. Era uma das vozes digitais mais lidas da cidade. Aprendi logo a diferença entre ter audiência e ter um negócio.</p>
+        </div>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__year">2014</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="At 15, I co-founded Clubbers Young">Aos 15, fundei a Clubbers Young</h3>
+          <p class="tl__text" data-en="My first company. I brought together more than 25 digital promoters and made over 15,000 reais in revenue at each event. At the same time I was selling clothes through Facebook and WhatsApp. This is where I learned what a good client is, and what an event that actually makes money is.">A minha primeira empresa. Juntei mais de 25 promotores digitais e fiz mais de 15 mil reais de receita em cada evento. Ao mesmo tempo vendia roupa pelo Facebook e pelo WhatsApp. Aqui aprendi o que é um bom cliente e o que é um evento que dá lucro.</p>
+        </div>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__year">2016</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="Audit and sales at BRMALLs">Auditoria e vendas no BRMALLs</h3>
+          <p class="tl__text" data-en="I worked in internal audit, tax and sales at one of the largest shopping centre operators in Brazil. It was the first time my work had to answer to numbers and processes, and not only to ideas.">Trabalhei na auditoria interna, nos impostos e nas vendas de uma das maiores operadoras de shopping centres do Brasil. Foi a primeira vez que o meu trabalho teve de responder a números e a processos, e não só a ideias.</p>
+        </div>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__year">2018</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="At 19, inside AkzoNobel">Aos 19, dentro da AkzoNobel</h3>
+          <p class="tl__text" data-en="I joined as a marketing apprentice. One project I proposed saved roughly 100,000 reais a year. I then became a founding partner of lojacoral.com, the first digital sales channel for AkzoNobel in Latin America. One summer campaign with influencers reached more than 30 million people.">Entrei como aprendiz de marketing. Um projeto que propus poupou cerca de 100 mil reais por ano. Depois fui sócio fundador da lojacoral.com, o primeiro canal de vendas digitais da AkzoNobel na América Latina. Uma campanha de Verão com influencers chegou a mais de 30 milhões de pessoas.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="historia-2" aria-labelledby="ttl-historia-2">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-historia-2" data-en="The story, part II">A história, parte II</h2>
+      <p class="section__note" data-en="2020 to 2021 — venture capital, KPMG, Intuitive Care.">2020 a 2021 — venture capital, KPMG, a Intuitive Care.</p>
+    </header>
+
+    <!--
+      ==== EDITAR A HISTÓRIA, PARTE II ====
+      Mesmo esquema: duplica um <li class="tl__item"> e muda ano, título e texto.
+      ===================================================================
+    -->
+    <ol class="tl">
+      <li class="tl__item">
+        <span class="tl__year">2020</span>
+
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="Studying the tech market at Distrito">Estudar o mercado tech na Distrito</h3>
+          <p class="tl__text" data-en="I went through venture capital — the money that invests in new companies to help them grow — and then through Inside Fintech, mapping markets. I led the report on HR technology companies in Brazil, done with KPMG, LinkedIn and Vagas.com, which was featured in Forbes.">Passei por venture capital — o dinheiro que investe em empresas novas para as ajudar a crescer — e depois pela Inside Fintech, a mapear mercados. Liderei o relatório sobre empresas de tecnologia de recursos humanos no Brasil, feito com a KPMG, o LinkedIn e a Vagas.com, que mereceu destaque na Forbes.</p>
+        </div>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__year">2020—21</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="KPMG and Emerging Venture Capital Fellows">KPMG e Emerging Venture Capital Fellows</h3>
+          <p class="tl__text" data-en="I was one of 50 selected for KPMG&#x27;s accelerator programme and came out in the top ten. At the same time I helped create the leadership, sustainability and community tracks at Emerging VC Fellows, which brings together 250 people from more than 90 investment firms.">Fui um dos 50 selecionados para o programa de aceleração da KPMG e saí nos dez melhores. Ao mesmo tempo ajudei a criar os grupos de liderança, sustentabilidade e comunidade na Emerging VC Fellows, onde há 250 pessoas de mais de 90 firmas de investimento.</p>
+        </div>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__year">2021</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="A year investing at Invest Tech">Um ano a investir na Invest Tech</h3>
+          <p class="tl__text" data-en="A year as an investor at Invest Tech, one of the oldest venture capital firms in Brazil. I was involved in the origin of the Intuitive Care business.">Um ano como investidor na Invest Tech, uma das firmas de capital de risco mais antigas do Brasil. Participei na origem do negócio da Intuitive Care.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="historia-3" aria-labelledby="ttl-historia-3">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-historia-3" data-en="The story, part III">A história, parte III</h2>
+      <p class="section__note" data-en="2023 to now — the company, Europe, what comes next.">2023 a agora — a empresa, a Europa, o que vem a seguir.</p>
+    </header>
+
+    <div class="fig" style="margin-bottom:1.3rem">
+      <figure>
+        <img src="assets/img/dublin-2025.jpg" width="1000" height="1283"
+             alt="Fotografia de 2025, do periodo em que vive em Dublin"
+             loading="lazy" decoding="async">
+        <figcaption data-en="Dublin, 2025 — the European market">Dublin, 2025 — o mercado europeu</figcaption>
+      </figure>
+    </div>
+
+    <!--
+      ==== EDITAR A HISTÓRIA, PARTE III ====
+      Mesmo esquema: duplica um <li class="tl__item"> e muda ano, título e texto.
+      ===================================================================
+    -->
+    <ol class="tl">
+      <li class="tl__item">
+        <span class="tl__year">2023</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="At 23, I joined Binary XZ as director">Aos 23, entrei na Binary XZ como diretor</h3>
+          <p class="tl__text" data-en="I started at 23, running Binary XZ, to help technology companies build and operate faster. They are two tools, and I explain them better in the next section. More than 500 million dollars have already gone through them, and 90 companies in 5 countries use what we built.">Comecei aos 23, aos comandos da Binary XZ, para ajudar empresas de tecnologia a construir e a operar mais depressa. São duas ferramentas, e explico-as melhor na secção seguinte. Mais de 500 milhões de dólares já passaram por lá, e 90 empresas em 5 países usam o que construímos.</p>
+        </div>
+      </li>
+
+      <li class="tl__item">
+        <span class="tl__year">2026</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="Commercial Director for the European Union, in Dublin">Direcção Comercial na União Europeia, em Dublin</h3>
+          <p class="tl__text" data-en="I left Silicon Valley for Dublin to open the European market for Binary XZ. In 2025, the companies that work with us transacted more than 120 million dollars — in a year and a half of operation.">Saí da Silicon Valley para Dublin para abrir o mercado europeu da Binary XZ. Em 2025, as empresas que trabalham connosco transacionaram mais de 120 milhões de dólares — em ano e meio de operação.</p>
+        </div>
+      </li>
+
+      <li class="tl__item tl__item--now">
+        <span class="tl__year">AGORA</span>
+        <div class="tl__card">
+          <h3 class="tl__title" data-en="Tech Your Business">Tech Your Business</h3>
+          <p class="tl__text" data-en="The next chapter is being written in Dublin.">O próximo capítulo escreve-se em Dublin.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="construi" aria-labelledby="ttl-construi">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-construi" data-en="What I built">O que construí</h2>
+      <p class="section__note" data-en="The things that lasted. If you only read one section, make it this one.">As coisas que ficaram. Se só quiseres ler uma secção, é esta.</p>
+    </header>
+
+    <div class="grid">
+      <article class="panel">
+        <h3 class="panel__title">Binary XZ</h3>
+        <p class="panel__text" data-en="The company I have been directing since 2023. It does two things. &lt;strong&gt;Tech Operations&lt;/strong&gt; is an operating system for startups: it brings the technology team and the company&#x27;s operations into a single place. &lt;strong&gt;Binary Fintech OS&lt;/strong&gt; turns any company into a complete finance department — cards, wallets, credit, crypto and payments.">A empresa que dirijo desde 2023. Faz duas coisas. O <strong>Tech Operations</strong> é um sistema operativo para startups: junta a equipa de tecnologia e as operações da empresa num sítio só. O <strong>Binary Fintech OS</strong> transforma qualquer empresa num departamento financeiro completo — cartão, carteira, crédito, cripto e pagamentos.</p>
+        <p class="panel__figure" data-en="90 companies · 5 countries · +USD 500 million">90 empresas · 5 países · +USD 500 milhões</p>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title">lojacoral.com</h3>
+        <p class="panel__text" data-en="The first digital sales channel for AkzoNobel in Latin America, which I created at 19. A single summer campaign, with influencers, reached more than 30 million people.">O primeiro canal de vendas digitais da AkzoNobel na América Latina, que criei aos 19 anos. Uma única campanha de Verão, com influencers, chegou a mais de 30 milhões de pessoas.</p>
+        <p class="panel__figure" data-en="30 million people reached">30 milhões de pessoas alcançadas</p>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title" data-en="Market reports">Relatórios de mercado</h3>
+        <p class="panel__text" data-en="I studied the technology market in Latin America and contributed to several reports that were later used to decide where to invest. The one on human resources companies in Brazil was done with KPMG and LinkedIn and was featured in Forbes.">Estudei o mercado de tecnologia na América Latina e participei em vários relatórios que acabaram por ser usados para decidir onde investir. O das empresas de recursos humanos no Brasil foi feito com a KPMG e o LinkedIn e teve destaque na Forbes.</p>
+        <p class="panel__figure">KPMG · LinkedIn · Forbes</p>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title">Clubbers Young</h3>
+        <p class="panel__text" data-en="My first company, at 15: events with more than 25 digital promoters. This is where I learned to run an operation and to measure what actually made money.">A primeira empresa, aos 15 anos: eventos com mais de 25 promotores digitais. Foi aqui que aprendi a organizar uma operação e a medir o que dava lucro.</p>
+        <p class="panel__figure" data-en="25 promoters · +R$ 15k per event">25 promotores · +R$ 15 mil por evento</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="filantropia" aria-labelledby="ttl-filantropia">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-filantropia" data-en="Philanthropy">Filantropia</h2>
+      <p class="section__note" data-en="I left the periphery, but I never stopped seeing it.">Sai da periferia, mas não deixa de a ver.</p>
+    </header>
+
+    <div class="prose">
+      <!--
+        ==== COMPLETAR COM O QUE TENS ====
+        Facto confirmado: projectos sociais na favela de Heliópolis, no ABC
+        de São Paulo, a par do CEO do Futuro. Falta o resto:
+        1. Que projectos eram, e em que anos.
+        2. O que é que fizeste tu — organizar, ensinar, angariar, tocar.
+        3. Quantas pessoas chegaram a ser tocadas, e como.
+        4. Qual foi o momento em que percebeste que tinhas de voltar.
+      -->
+      <p data-en="I left the periphery, but I never stopped looking back. I ran social projects in the Heliópolis neighbourhood, in the ABC region of São Paulo, alongside the CEO do Futuro programme.">Saí da periferia, mas não deixei de ver. Fiz projectos sociais na favela de Heliópolis, no ABC de São Paulo, a par do CEO do Futuro.</p>
+      <p data-en="&lt;em&gt;[Your story here: what you did there, and what brought you back.]&lt;/em&gt;"><em>[A tua história: o que fizeste lá, e o que te levou a voltar. Escreve aqui.]</em></p>
+    </div>
+
+    <!--
+      ==== OS projectos ====
+      Os dois cartoes estao cheios de facto. O terceiro e um espaco aberto:
+      escreve o que quiseres la dentro, ou apaga o cartao.
+    -->
+    <div class="grid">
+      <article class="panel">
+        <h3 class="panel__title">Heliópolis</h3>
+        <p class="panel__text" data-en="Social projects in the Heliópolis neighbourhood, in the ABC region of São Paulo. &lt;em&gt;[Write here: which projects, which years, how many people, and your exact role.]&lt;/em&gt;">Projectos sociais na favela de Heliópolis, no ABC de São Paulo. <em>[Escreve aqui: que projectos, em que anos, quantas pessoas, e o teu papel exacto.]</em></p>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title">CEO do Futuro</h3>
+        <p class="panel__text" data-en="A leadership programme for founders — the same institution that gave me the Empreender &amp;amp; Vimver certification. &lt;em&gt;[Write here: what you did there and what stayed.]&lt;/em&gt;">Programa de liderança para fundadores — a mesma casa que me deu a certificação Empreender &amp; Vimver. <em>[Escreve aqui: o que fizeste lá e o que ficou.]</em></p>
+      </article>
+
+      <article class="panel">
+        <h3 class="panel__title" data-en="&lt;em&gt;[Something else]&lt;/em&gt;"><em>[Outro]</em></h3>
+        <p class="panel__text" data-en="&lt;em&gt;[Whatever else you want to add: money, time, mentoring for someone trying to get started. Or delete this card if there is nothing.]&lt;/em&gt;"><em>[O que mais deres: dinheiro, tempo, mentoria a quem querias arrancar. Ou apaga este cartão se não houver.]</em></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--fim" id="agora" aria-labelledby="ttl-agora">
+    <header class="section__head">
+      <h2 class="section__title" id="ttl-agora" data-en="Now">Agora</h2>
+      <p class="section__note" data-en="Where I am, and what comes next.">Onde estou, e o que vem a seguir.</p>
+    </header>
+
+    <div class="prose prose--fim">
+      <!--
+        ==== O FECHO ====
+        Esta e a ultima coisa que alguem vai ler. Escreve uma frase que
+        seja verdadeira e que ainda se aplica daqui a dez anos.
+        O resto do site explica a provas; aqui so fica o que defendes.
+      -->
+      <p data-en="I started out in a place where the sewage never came and the street was dirt. I ended up opening companies in five countries. It was not luck: it was the same thing as always — doing what was missing, instead of waiting for someone else to do it.">Comecei num sitio onde o esgoto nao chegava e a rua era de terra. Acabei por abrir empresas em cinco paises. Nao foi sorte: foi a mesma coisa de sempre — fazer o que faltava, em vez de esperar que alguem fizesse.</p>
+      <p data-en="&lt;em&gt;[Write the closing line here. One or two lines, in your own words.]&lt;/em&gt;"><em>[Escreve aqui a frase de fecho. Uma ou duas linhas, nas tuas palavras.]</em></p>
+    </div>
+
+    <div class="fig" style="margin-bottom:1.3rem">
+      <figure>
+        <img src="assets/img/agora-2026.jpg" width="1000" height="1282"
+             alt="Fotografia de 2026, do momento actual"
+             loading="lazy" decoding="async">
+        <figcaption data-en="Now">Agora</figcaption>
+      </figure>
+    </div>
+
+
+    <ul class="chips">
+      <li data-en="Leadership">Liderança</li>
+      <li data-en="Strategy">Estratégia</li>
+      <li data-en="Building digital products">Construir produtos digitais</li>
+      <li data-en="Data science">Ciência de dados</li>
+      <li data-en="Teamwork">Trabalho em equipa</li>
+      <li data-en="English — professional">Inglês — profissional</li>
+      <li data-en="Portuguese — native">Português — nativo</li>
+    </ul>
+
+    <div class="grid">
+      <article class="panel">
+        <h3 class="panel__title" data-en="Contact">Contacto</h3>
+        <p class="panel__text" data-en="&lt;a href=&quot;https://www.linkedin.com/in/s-ukjent-g-304372124&quot; rel=&quot;noopener noreferrer&quot;&gt;LinkedIn&lt;/a&gt;&lt;br&gt;in/s-ukjent-g-304372124"><a href="https://www.linkedin.com/in/s-ukjent-g-304372124" rel="noopener noreferrer">LinkedIn</a><br>in/s-ukjent-g-304372124</p>
+      </article>
+      <article class="panel">
+        <h3 class="panel__title" data-en="Education">Formação</h3>
+        <p class="panel__text" data-en="&lt;strong&gt;ESEG&lt;/strong&gt; — Production Engineering, then Data Science and Artificial Intelligence.&lt;br&gt;
+        &lt;strong&gt;Università Bocconi&lt;/strong&gt; — Venture capital and private equity, 2020.&lt;br&gt;
+        &lt;strong&gt;Self-taught&lt;/strong&gt; — Computer science."><strong>ESEG</strong> — Engenharia de Produção, depois Ciência de Dados e Inteligência Artificial.<br>
+        <strong>Università Bocconi</strong> — Capital de risco e capital privado, 2020.<br>
+        <strong>Autodidata</strong> — Ciência da computação.</p>
+      </article>
+      <article class="panel">
+        <h3 class="panel__title" data-en="Certification">Certificação</h3>
+        <p class="panel__text" data-en="&lt;strong&gt;Empreender &amp;amp; Vimver&lt;/strong&gt; — leadership for founders, from the Institute for the Future of the CEO. It is through this that I got to the social projects in Heliópolis."><strong>Empreender &amp; Vimver</strong> — liderança para fundadores, do Institute for the Future of the CEO. Foi por aqui que cheguei aos projectos sociais em Heliópolis.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer__sig">Gabriel Ukjent Oliveira Santos</p>
+  <p class="footer__note">Este site não tem publicidade, cookies nem serviços de terceiros. O código é aberto e está alojado na rede Flux, que não se pode desligar. <a href="SHA256SUMS">Podes verificar os ficheiros.</a></p>
+  <p class="footer__meta">
+    <a href="https://github.com/trapthefato1313/mywebsite" rel="noopener noreferrer">código-fonte</a> ·
+    <a href="#historia">voltar ao topo</a> ·
+    <span id="ano">2026</span>
+  </p>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
