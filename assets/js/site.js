@@ -358,3 +358,54 @@
     if (active) marcarOverflow(slides[idx]);
   });
 })();
+
+/* Botao de copiar: usado na carteira de Bitcoin do footer. Sem dependencias,
+   e com recurso ao oldExecCommand quando a Clipboard API nao existe
+   (http antigo, ou pagina sem HTTPS). */
+(function () {
+  var botoes = document.querySelectorAll("[data-copy]");
+  if (!botoes.length) return;
+
+  function copia(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("sem clipboard"));
+    });
+  }
+
+  function idioma() {
+    try { return localStorage.getItem("idioma") || ""; } catch (e) { return ""; }
+  }
+
+  Array.prototype.forEach.call(botoes, function (btn) {
+    var alvo = document.getElementById(btn.getAttribute("data-copy"));
+    if (!alvo) return;
+
+    btn.addEventListener("click", function () {
+      copia(alvo.textContent.trim()).then(function () {
+        var original = btn.textContent;
+        btn.textContent = idioma() === "en" ? "Copied" : "Copiado";
+        btn.classList.add("is-copied");
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove("is-copied");
+        }, 1600);
+      }, function () {
+        /* Sem clipboard: deixa o endereco visivel para copia manual. */
+        alvo.classList.add("is-selectable");
+      });
+    });
+  });
+})();
