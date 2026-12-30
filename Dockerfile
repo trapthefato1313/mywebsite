@@ -14,6 +14,9 @@ COPY . .
 ENV APP_PORT=8080
 ENV NODE_ENV=production
 
+# O servidor so le ficheiros: nao precisa de root.
+USER node
+
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
