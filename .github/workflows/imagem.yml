@@ -1,0 +1,35 @@
+# Monta a imagem do site e publica-a no GitHub Container Registry.
+# Cada publicacao recebe uma tag fixa (v<numero>), que nunca e reescrita.
+name: imagem
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      IMAGEM: ghcr.io/${{ github.repository }}:v${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirmar hashes
+        run: sha256sum -c SHA256SUMS
+      - name: Montar
+        run: docker build --platform linux/amd64 -t "$IMAGEM" .
+      - name: Testar
+        run: |
+          docker run -d --name site -p 8080:8080 "$IMAGEM"
+          curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/ -o /dev/null
+      - name: Publicar
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGEM"
+          echo "Imagem publicada: $IMAGEM" >> "$GITHUB_STEP_SUMMARY"
